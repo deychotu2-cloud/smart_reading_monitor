@@ -1,222 +1,147 @@
 # Smart Study Monitor
 
-A webcam-based study monitoring application that helps detect common distractions while a person is studying. It uses computer vision to detect:
+Smart Study Monitor is a Python-based project that uses a webcam to keep track of some common distractions while studying.
 
-- sleepy behavior (eyes closed for too long)
-- face covering / hidden face
-- phone usage
+The idea is simple: monitor a few activities that can interrupt a study session and show a warning when something is detected.
 
-When a distraction is detected, the app shows a warning on screen and plays an alarm sound.
+The project currently checks for:
 
----
+- Eyes remaining closed for a certain number of frames
+- Face not being detected by the camera
+- Mobile phone appearing in the camera frame
+
+It also plays different audio alerts depending on the detected condition.
 
 ## Features
 
-- Real-time webcam monitoring
-- Face mesh detection for eye and face analysis
-- YOLO object detection for cell phone detection
-- Visual warnings on screen
-- Audio alerts for sleep, face cover, and phone usage
-- Works in a local desktop environment with a webcam
+- Live webcam monitoring
+- Face and eye landmark detection
+- Basic sleepiness detection using eye measurements
+- Face visibility monitoring
+- Mobile phone detection using YOLOv8
+- On-screen warning messages
+- Separate audio alerts for different warnings
 
----
+## Technologies Used
+
+- Python
+- OpenCV
+- CVZone
+- MediaPipe
+- YOLOv8 (Ultralytics)
+- Pygame
 
 ## Project Structure
 
 ```text
-Smart_Study_Monitor-main/
+Smart_Study_Monitor/
+│
 ├── app.py
 ├── alarm.mp3
 ├── faudio.mp3
 ├── paudio.mp3
-├── yolov8n.pt
 ├── face_landmarker.task
 ├── hand_landmarker.task
+├── yolov8n.pt
 └── README.md
 ```
-
-### Main files
-
-- `app.py` – Main application logic
-- `yolov8n.pt` – YOLO model used for object detection
-- `alarm.mp3`, `faudio.mp3`, `paudio.mp3` – sound files used for alerts
-
----
 
 ## Requirements
 
 Before running the project, make sure you have:
 
 - Windows 10 or 11
+- Python 3.11
 - A working webcam
-- Speaker or audio output enabled
-- Python 3.11 installed
+- Speakers or headphones
+- Internet connection for installing the required packages
 
-Important:
+Python 3.11 is recommended for this project.
 
-- Python 3.14 may fail with `pygame` due to compatibility issues.
-- The project was validated successfully with Python 3.11.
+## Installation and Setup
 
----
+**1. Clone the repository**
 
-## Installation
-
-### 1) Install Python 3.11
-
-If you do not already have Python 3.11, install it from:
-
-- https://www.python.org/downloads/release/python-3119/
-
-or via winget:
-
-```powershell
-winget install --id Python.Python.3.11 -e --source winget
+```bash
+git clone https://github.com/Dibyendu8389/Smart_Study_Monitor-main.git
 ```
 
-### 2) Open a terminal in the project folder
+**2. Open the project folder**
 
-```powershell
-cd "C:\path\to\Smart_Study_Monitor-main"
+```bash
+cd Smart_Study_Monitor-main
 ```
 
-### 3) Create a virtual environment (recommended)
+**3. Create a virtual environment**
 
-```powershell
+```bash
 py -3.11 -m venv .venv
+```
+
+**4. Activate the environment**
+
+For Windows PowerShell:
+
+```powershell
 .\.venv\Scripts\activate
 ```
 
-### 4) Install dependencies
+**5. Install the required packages**
 
-```powershell
-py -3.11 -m pip install --upgrade pip
-py -3.11 -m pip install opencv-python cvzone ultralytics pygame mediapipe
-```
-
-If you are using the virtual environment, this command is enough:
-
-```powershell
+```bash
 python -m pip install --upgrade pip
-python -m pip install opencv-python cvzone ultralytics pygame mediapipe
 ```
 
----
-
-## How to Run
-
-From the project folder:
-
-```powershell
-cd "C:\path\to\Smart_Study_Monitor-main"
-py -3.11 app.py
+```bash
+pip install opencv-python cvzone ultralytics pygame mediapipe
 ```
 
-If your virtual environment is active:
+## Run the Project
 
-```powershell
-python app.py
+After completing the installation, run:
+
+```bash
+pyt
 ```
 
-The camera window will open. Press `Q` to quit.
+Thon app.pyhe webcam window should open and start monitoring.
 
----
+Press **Q** on your keyboard to close the application.
 
-## What the App Does
+## How It Works
 
-The application continuously checks three conditions:
+The application processes webcam frames continuously.
 
-1. Sleep detection
-   - Detects whether the user’s eyes remain closed for too long.
-   - Shows a warning like “WAKE UP & STUDY!”
+**1. Sleepiness Detection**
 
-2. Face cover detection
-   - Detects if the face is hidden or partially covered.
-   - Shows a warning like “DONT COVER YOUR FACE!”
+It checks eye landmarks and calculates an eye measurement. If the eyes remain closed for a certain number of frames, a warning appears with an audio alert.
 
-3. Phone detection
-   - Uses YOLO to detect a mobile phone in the frame.
-   - Shows a warning like “PUT THE PHONE AWAY!”
+**2. Face Visibility**
 
-If one of these events is detected, the app plays an alarm sound.
+The application checks whether a face is detected by the camera. If the face is missing for a certain number of frames, it displays a warning.
 
----
+**3. Mobile Phone Detection**
 
-## Troubleshooting
+YOLOv8 is used to detect mobile phones in the camera frame. When a phone is detected with sufficient confidence, the application displays a warning and plays an alert sound.
 
-### ModuleNotFoundError: No module named 'cv2'
+## Important Notes
 
-Install OpenCV:
+- Keep all model and audio files in the project directory.
+- Allow camera access in Windows settings.
+- Good lighting and a clear camera view help detection.
+- Detection results may not always be accurate.
+- The application currently runs locally on a desktop and requires a webcam.
+- This is an educational project, not a professional monitoring or security system.
 
-```powershell
-py -3.11 -m pip install opencv-python
-```
+## Future Improvements
 
-### ModuleNotFoundError: No module named 'cvzone'
+Some improvements that could be added later:
 
-Install the missing package:
+- A web-based interface
+- Study session timer
+- Daily study activity reports
+- Improved face and distraction detection
+- Session history
 
-```powershell
-py -3.11 -m pip install cvzone
-```
 
-### ModuleNotFoundError: No module named 'mediapipe'
 
-Install MediaPipe:
-
-```powershell
-py -3.11 -m pip install mediapipe
-```
-
-### pygame compatibility issues
-
-Use Python 3.11 instead of Python 3.14.
-
-Example:
-
-```powershell
-py -3.11 app.py
-```
-
-### Webcam not opening
-
-- Make sure the webcam is connected and not already used by another app.
-- Check Windows privacy settings for camera access.
-- Try closing other apps that may be using the camera.
-
-### Audio not playing
-
-Make sure:
-
-- speakers are connected
-- volume is on
-- the following files exist in the project folder:
-  - `alarm.mp3`
-  - `faudio.mp3`
-  - `paudio.mp3`
-
----
-
-## Notes
-
-- This project relies on GPU/CPU inference for face detection and object detection.
-- The YOLO model file `yolov8n.pt` must remain in the project folder.
-- The app is intended for local use and is most effective in a quiet environment with stable lighting.
-
----
-
-## License
-
-This project is provided as-is for educational or personal use. Please check the repository or original source for any license restrictions before commercial use.
-
----
-
-## Quick Start
-
-```powershell
-cd "C:\path\to\Smart_Study_Monitor-main"
-py -3.11 -m pip install --upgrade pip
-py -3.11 -m pip install opencv-python cvzone ultralytics pygame mediapipe
-py -3.11 app.py
-```
-
-If everything is set correctly, the webcam monitoring window should open and begin alerting when distractions are detected.
